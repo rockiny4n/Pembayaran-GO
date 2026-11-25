@@ -34,18 +34,6 @@ function Payment({ onSubmit }) {
 
   return (
     <div className="bg-rose-50 text-slate-900 font-sans leading-normal min-h-screen">
-      <header className="sticky top-0 z-20 bg-white/90 backdrop-blur border-b border-pink-200">
-        <nav className="max-w-xl mx-auto px-5 py-3 flex items-center justify-between">
-          <a href="#" className="font-extrabold text-pink-500 text-lg">
-            🧸 Jajan Bareng Kiya
-          </a>
-          <ul className="flex gap-5 text-sm font-semibold text-neutral-600">
-            <li><a href="#metode" className="hover:text-pink-500 transition">Metode</a></li>
-            <li><a href="#form" className="hover:text-pink-500 transition">Form</a></li>
-          </ul>
-        </nav>
-      </header>
-
       <main className="max-w-xl mx-auto px-5 pt-12 pb-10">
         <h1 className="text-4xl font-extrabold leading-tight mb-10">
           FORM PAYMENT<br />JAJAN BARENG KIYA

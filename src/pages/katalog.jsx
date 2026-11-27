@@ -3,6 +3,7 @@ import { DATA_PC } from '../data/photocards'
 
 
 const TIPE = ['Semua', 'Album PC', 'POB', 'Lucky Draw']
+const TUTUP_GO = '30 November 2026'
 
 function Katalog() {
   const [kartu, setKartu] = useState([])
@@ -27,7 +28,10 @@ function Katalog() {
 
   return (
     <main className="max-w-3xl mx-auto px-5 pt-12 pb-10">
-      <h1 className="text-3xl font-extrabold mb-6">Katalog Photocard 💌</h1>
+      <h1 className="text-3xl font-extrabold mb-2">WTS 💌</h1>
+      <p className="text-neutral-500 mb-6">
+        WTS dari sellkor dan sellchin. Coret dulu GO whatsapp, baru bayar di sini.{TUTUP_GO && ' Close coret: ' + TUTUP_GO + '.'}
+      </p>
 
       <div className="flex flex-wrap gap-2 mb-6">
         {TIPE.map((t) => (
@@ -47,7 +51,7 @@ function Katalog() {
       </div>
 
       {loading ? (
-        <p className="text-neutral-500">Memuat photocard... ⏳</p>
+        <p className="text-neutral-500">Memuat WTS... ⏳</p>
       ) : (
         <ul className="grid grid-cols-2 sm:grid-cols-3 gap-4">
           {tampil.map((k) => (
@@ -67,7 +71,7 @@ function Katalog() {
                 <p className="text-xs text-pink-500 mb-1">{k.tipe}</p>
                 <p className="font-bold text-sm">Rp {k.harga.toLocaleString('id-ID')}</p>
                 <p className={'text-xs ' + (k.stok === 0 ? 'text-red-500' : 'text-neutral-400')}>
-                  {k.stok === 0 ? 'Sold out' : 'Stok: ' + k.stok}
+                  {k.stok === 0 ? 'Sudah dicoret' : 'Sisa: ' + k.stok}
                 </p>
               </div>
             </li>

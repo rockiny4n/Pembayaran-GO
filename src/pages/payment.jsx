@@ -1,4 +1,6 @@
 import { useState } from 'react'
+import { useLocation } from 'react-router-dom'
+const qris = import.meta.env.BASE_URL + 'qrisjbk.jpeg'
 
 const inputClass =
   'w-full border border-neutral-300 rounded-xl px-4 py-3 shadow focus:outline-none focus:border-black focus:ring-2 focus:ring-black/10'
@@ -12,42 +14,50 @@ function Required() {
 }
 
 function Payment({ onSubmit }) {
+  // Data pesanan dari halaman Hitung (kalau ada)
+  const { state } = useLocation()
+
   const [form, setForm] = useState({
     nama: '',
-    barang: '',
+    barang: state?.barang || '',
     metode: '',
     bukti: null,
   })
 
-  const handleChange = (event) => {
-    const { name, value, files } = event.target
-    setForm((current) => ({
-      ...current,
-      [name]: files?.length ? files[0] : value,
-    }))
+  const handleChange = (e) => {
+    const { name, value, files } = e.target
+    setForm({ ...form, [name]: files ? files[0] : value })
   }
 
-  const handleSubmit = (event) => {
-    event.preventDefault()
+  const handleSubmit = (e) => {
+    e.preventDefault()
+    // TODO: kirim data `form` ke backend / Google Sheets / dll di sini
+    console.log(form)
     onSubmit()
   }
 
   return (
     <div className="bg-rose-50 text-slate-900 font-sans leading-normal min-h-screen">
+
       <main className="max-w-xl mx-auto px-5 pt-12 pb-10">
         <h1 className="text-4xl font-extrabold leading-tight mb-10">
           FORM PAYMENT<br />JAJAN BARENG KIYA
         </h1>
 
+        {state?.total > 0 && (
+          <div className="mb-10 bg-white rounded-xl border border-pink-200 p-4">
+            <p className="text-sm text-neutral-500">Total yang harus dibayar</p>
+            <p className="text-2xl font-extrabold text-pink-500">
+              Rp {state.total.toLocaleString('id-ID')}
+            </p>
+          </div>
+        )}
+
         <section id="metode" className="mb-12">
           <h2 className="text-lg font-bold mb-5">METODE PEMBAYARAN (Pilih salah satu)</h2>
 
           <h3 className="font-bold mb-2">1. QRIS</h3>
-          <img
-            src={`${import.meta.env.BASE_URL}qrisjbk.jpeg`}
-            alt="QRIS"
-            className="w-full rounded-xl mb-2"
-          />
+          <img src={qris} alt="QRIS" className="w-full rounded-xl mb-2" />
           <p className="text-center text-sm text-pink-400 mb-6">jangan lupa send proof, ya!</p>
 
           <h3 className="font-bold mb-1">2. ShopeePay</h3>
@@ -66,12 +76,8 @@ function Payment({ onSubmit }) {
             </label>
             <p className="text-neutral-500 mb-2">Cth : Kiya 4684</p>
             <input
-              id="nama"
-              name="nama"
-              type="text"
-              required
-              value={form.nama}
-              onChange={handleChange}
+              id="nama" name="nama" type="text" required
+              value={form.nama} onChange={handleChange}
               className={inputClass}
             />
           </div>
@@ -81,27 +87,20 @@ function Payment({ onSubmit }) {
               Nama barang <Required />
             </label>
             <input
-              id="barang"
-              name="barang"
-              type="text"
-              required
-              value={form.barang}
-              onChange={handleChange}
+              id="barang" name="barang" type="text" required
+              value={form.barang} onChange={handleChange}
               className={inputClass}
             />
           </div>
 
           <div>
-            <label htmlFor="metode-pembayaran" className="block text-2xl font-bold mb-2">
+            <label htmlFor="pilih-metode" className="block text-2xl font-bold mb-2">
               Payment kemana <Required />
             </label>
             <select
-              id="metode-pembayaran"
-              name="metode"
-              required
-              value={form.metode}
-              onChange={handleChange}
-              className={`${inputClass} bg-white`}
+              id="pilih-metode" name="metode" required
+              value={form.metode} onChange={handleChange}
+              className={inputClass + ' bg-white'}
             >
               <option value="" disabled></option>
               <option>QRIS</option>
@@ -117,11 +116,7 @@ function Payment({ onSubmit }) {
             <div className="border-2 border-dashed border-neutral-300 rounded-xl p-8 text-center text-neutral-500">
               <p className="font-semibold mb-4">⬆️ Pilih file bukti pembayaran</p>
               <input
-                id="bukti"
-                name="bukti"
-                type="file"
-                accept="image/*,.pdf"
-                required
+                id="bukti" name="bukti" type="file" accept="image/*,.pdf" required
                 onChange={handleChange}
                 className="max-w-full text-sm file:mr-4 file:rounded-lg file:border-0 file:bg-neutral-200 file:px-4 file:py-2 file:font-semibold hover:file:bg-neutral-300"
               />

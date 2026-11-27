@@ -6,7 +6,7 @@ function Beranda() {
       <p className="text-6xl mb-4">🧸</p>
       <h1 className="text-4xl font-extrabold leading-tight mb-3">Jajan Bareng Kiya</h1>
       <p className="text-neutral-600 mb-8">
-        Open GO photocard! Cek katalog, hitung pesananmu, lalu bayar lewat form.
+        WTS photocard ATEEZ dari sellkor dan sellchin. Nyoret dulu di chat admin, lalu bayar di sini.
       </p>
 
       <div className="flex justify-center gap-3">
@@ -14,7 +14,7 @@ function Beranda() {
           to="/katalog"
           className="bg-pink-500 text-white font-bold rounded-xl px-6 py-3 hover:bg-pink-600 active:scale-95 transition"
         >
-          Lihat Katalog
+          Lihat WTS
         </Link>
         <Link
           to="/payment"

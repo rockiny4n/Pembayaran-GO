@@ -6,13 +6,17 @@ import { DATA_PC } from '../data/photocards'
 const INSTAGRAM = '@jajanbarengkiya'
 
 const LANGKAH = [
-  { emoji: '💌', judul: 'Pilih photocard', isi: 'Lihat katalog, cek harga dan stoknya.' },
-  { emoji: '🧾', judul: 'Hitung pesanan', isi: 'Pilih photocard dan jumlahnya di halaman Counter.' },
-  { emoji: '💸', judul: 'Bayar', isi: 'Transfer lewat QRIS, ShopeePay, atau BCA.' },
-  { emoji: '📤', judul: 'Kirim bukti', isi: 'Isi form dan upload bukti pembayaran.' },
+  { emoji: '✏️', judul: 'Nyoret item', isi: 'Admin kirim WTS sellkor atau sellchin, lalu rebutan nyoret yang kamu mau.' },
+  { emoji: '🧾', judul: 'Hitung total', isi: 'Pilih item yang kamu coret di halaman Hitung Total.' },
+  { emoji: '💸', judul: 'Bayar dan kirim bukti', isi: 'Transfer lewat QRIS, ShopeePay, atau BCA, lalu isi form dan upload bukti.' },
+  { emoji: '📝', judul: 'Pantau upnotes', isi: 'Admin setor ke seller, lalu upnotes rekap batch di grup WhatsApp dan halaman Upnotes.' },
 ]
 
 const FAQ = [
+  {
+    tanya: 'Di mana lihat kabar barangku?',
+    jawab: 'Rekap batch ada di halaman Upnotes, dan kabar lengkapnya diupdate admin di grup WhatsApp.',
+  },
   {
     tanya: 'Bayarnya lewat apa?',
     jawab: 'Ada tiga pilihan: QRIS, ShopeePay, dan BCA. Detailnya ada di halaman Payment.',
@@ -26,8 +30,8 @@ const FAQ = [
     jawab: 'Upload lewat form di halaman Payment. Jangan lupa jam dan tanggalnya jangan ditutup ya.',
   },
   {
-    tanya: 'Kalau photocard-nya Sold out?',
-    jawab: 'Stok mengikuti yang tertera di katalog. Kalau tertulis Sold out, berarti sudah habis.',
+    tanya: 'Kalau barangnya sudah dicoret orang?',
+    jawab: 'Sistemnya siapa cepat dia dapat. Kalau sudah dicoret orang lain, berarti barangnya sudah tidak tersedia.',
   },
 ]
 
@@ -44,14 +48,14 @@ function Tentang() {
         <p className="text-6xl mb-4">🧸</p>
         <h1 className="text-4xl font-extrabold leading-tight mb-3">Jajan Bareng Kiya</h1>
         <p className="text-neutral-600 max-w-md mx-auto mb-6">
-          Tempat open GO photocard. Pilih yang kamu suka, bayar, dan kirim buktinya, gampang.
+          GO photocard ATEEZ dari sellkor dan sellchin. Nyoret dulu, bayar di sini, lalu pantau kabarnya di Upnotes.
         </p>
         <div className="flex justify-center gap-3">
           <Link
             to="/katalog"
             className="bg-pink-500 text-white font-bold rounded-xl px-6 py-3 hover:bg-pink-600 active:scale-95 transition"
           >
-            Lihat Katalog
+            Lihat WTS
           </Link>
           <Link
             to="/payment"
@@ -66,7 +70,7 @@ function Tentang() {
       <section className="grid grid-cols-3 gap-3 text-center">
         <div className="bg-white rounded-xl border border-pink-200 p-4">
           <p className="text-2xl font-extrabold text-pink-500">{DATA_PC.length}</p>
-          <p className="text-xs text-neutral-500">Photocard</p>
+          <p className="text-xs text-neutral-500">Item WTS</p>
         </div>
         <div className="bg-white rounded-xl border border-pink-200 p-4">
           <p className="text-2xl font-extrabold text-pink-500">3</p>
@@ -76,13 +80,13 @@ function Tentang() {
           <p className="text-2xl font-extrabold text-pink-500">
             {DATA_PC.reduce((total, k) => total + k.stok, 0)}
           </p>
-          <p className="text-xs text-neutral-500">Total stok</p>
+          <p className="text-xs text-neutral-500">Total sisa</p>
         </div>
       </section>
 
       {/* Cara order */}
       <section>
-        <h2 className="text-2xl font-extrabold mb-5 text-center">Cara Order</h2>
+        <h2 className="text-2xl font-extrabold mb-5 text-center">Cara Ikut GO</h2>
         <ol className="grid sm:grid-cols-2 gap-4">
           {LANGKAH.map((l, i) => (
             <li key={l.judul} className="bg-white rounded-xl border border-pink-200 p-5 flex gap-4">

@@ -10,20 +10,15 @@ function Katalog() {
   const [loading, setLoading] = useState(true)
   const [filter, setFilter] = useState('Semua')
 
-  // useEffect jalan SETELAH halaman tampil.
-  // Dependency array [] = hanya sekali, saat komponen pertama kali muncul.
   useEffect(() => {
-    // setTimeout meniru delay ambil data dari server
     const timer = setTimeout(() => {
       setKartu(DATA_PC)
       setLoading(false)
     }, 1000)
 
-    // Cleanup: dijalankan kalau komponen ditutup sebelum timer selesai
     return () => clearTimeout(timer)
   }, [])
 
-  // Hasil turunan dari state `kartu` dan `filter`, nggak perlu state sendiri
   const tampil = filter === 'Semua' ? kartu : kartu.filter((k) => k.tipe === filter)
 
   return (

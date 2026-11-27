@@ -1,7 +1,5 @@
 import { useState, useEffect } from 'react'
 
-// Ambil SEMUA gambar di folder src/assets/review/ secara otomatis.
-// Cukup taruh screenshot review di folder itu, nggak perlu import satu-satu.
 const modul = import.meta.glob('../assets/review/*.{jpg,jpeg,png,webp}', {
   eager: true,
   import: 'default',
@@ -64,21 +62,6 @@ function Testimoni() {
           <img src={dibuka} alt="Review diperbesar" className="max-h-full max-w-full rounded-xl" />
         </div>
       )}
-
-      <h2 className="text-xl font-bold mb-4">Komentar (data dummy dari API)</h2>
-
-      {loading && <p className="text-neutral-500">Memuat komentar... ⏳</p>}
-      {error && <p className="text-red-500">Error: {error}</p>}
-
-      <ul className="space-y-4">
-        {data.map((t) => (
-          <li key={t.id} className="bg-white rounded-xl border border-pink-200 p-4">
-            <p className="font-bold capitalize">{t.name}</p>
-            <p className="text-xs text-pink-500 mb-2">{t.email}</p>
-            <p className="text-neutral-600 text-sm">{t.body}</p>
-          </li>
-        ))}
-      </ul>
     </main>
   )
 }

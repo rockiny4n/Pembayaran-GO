@@ -6,7 +6,7 @@ function Beranda() {
       <p className="text-6xl mb-4">🧸</p>
       <h1 className="text-4xl font-extrabold leading-tight mb-3">Jajan Bareng Kiya</h1>
       <p className="text-neutral-600 mb-8">
-        WTS photocard ATEEZ dari sellkor dan sellchin. Nyoret dulu di chat admin, lalu bayar di sini.
+        WTS photocard ATEEZ dari sellkor dan sellchin. Coret dulu di GO whatsapp, baru bayar di sini.
       </p>
 
       <div className="flex justify-center gap-3">

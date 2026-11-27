@@ -2,11 +2,10 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { DATA_PC } from '../data/photocards'
 
-// Ganti sesuai akun kamu
 const INSTAGRAM = '@jajanbarengkiya'
 
 const LANGKAH = [
-  { emoji: '✏️', judul: 'Nyoret item', isi: 'Admin kirim WTS sellkor atau sellchin, lalu rebutan nyoret yang kamu mau.' },
+  { emoji: '✏️', judul: 'Coret item', isi: 'Admin kirim WTS sellkor atau sellchin, lalu rebutan coret PC yang kamu mau di GO whatsapp.' },
   { emoji: '🧾', judul: 'Hitung total', isi: 'Pilih item yang kamu coret di halaman Hitung Total.' },
   { emoji: '💸', judul: 'Bayar dan kirim bukti', isi: 'Transfer lewat QRIS, ShopeePay, atau BCA, lalu isi form dan upload bukti.' },
   { emoji: '📝', judul: 'Pantau upnotes', isi: 'Admin setor ke seller, lalu upnotes rekap batch di grup WhatsApp dan halaman Upnotes.' },
@@ -36,7 +35,6 @@ const FAQ = [
 ]
 
 function Tentang() {
-  // Index FAQ yang sedang terbuka. null = semuanya tertutup.
   const [terbuka, setTerbuka] = useState(null)
 
   const toggle = (i) => setTerbuka(terbuka === i ? null : i)
@@ -48,7 +46,7 @@ function Tentang() {
         <p className="text-6xl mb-4">🧸</p>
         <h1 className="text-4xl font-extrabold leading-tight mb-3">Jajan Bareng Kiya</h1>
         <p className="text-neutral-600 max-w-md mx-auto mb-6">
-          GO photocard ATEEZ dari sellkor dan sellchin. Nyoret dulu, bayar di sini, lalu pantau kabarnya di Upnotes.
+          GO photocard ATEEZ dari sellkor dan sellchin. Coret dulu, bayar di sini, lalu pantau kabarnya di Upnotes.
         </p>
         <div className="flex justify-center gap-3">
           <Link

@@ -14,7 +14,6 @@ function Required() {
 }
 
 function Payment({ onSubmit }) {
-  // Data pesanan dari halaman Hitung (kalau ada)
   const { state } = useLocation()
 
   const [form, setForm] = useState({

@@ -1,8 +1,6 @@
 import { useState } from 'react'
 import { UPNOTES } from '../data/upnotes'
 
-// Password mode admin. GANTI sesuai maumu.
-// Catatan: ini bukan pengaman sungguhan, karena password-nya ikut ada di kode website.
 const ADMIN_PASSWORD = 'jajanbarengkiya'
 
 const rupiah = (n) => n.toLocaleString('id-ID')

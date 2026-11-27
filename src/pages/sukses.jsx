@@ -2,8 +2,12 @@ function Sukses({ onBack }) {
   return (
     <div className="bg-white text-neutral-800 font-sans leading-normal min-h-screen">
       <main className="max-w-xl mx-auto px-5 min-h-screen flex flex-col items-center justify-center text-center">
-        <div className="w-24 h-24 rounded-full bg-gradient-to-br from-yellow-100 via-pink-100 to-blue-100 flex items-center justify-center text-5xl mb-6">
-          ✅
+        <div className="w-28 h-28 rounded-full bg-gradient-to-br from-yellow-100 via-pink-100 to-blue-100 p-1.5 shadow-sm mb-6 overflow-hidden flex items-center justify-center">
+          <img
+            src="./public/meme-sukses.jpg"
+            alt="Meme sukses"
+            className="w-full h-full object-cover rounded-full"
+          />
         </div>
 
         <h1 className="text-4xl font-extrabold leading-tight mb-3">SUDAH SUBMIT!</h1>

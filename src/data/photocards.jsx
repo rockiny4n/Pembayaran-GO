@@ -7,8 +7,6 @@ import yeosang from '../assets/pc/yeosang.jpg'
 import wooyoung from '../assets/pc/wooyoung.jpg'
 import jongho from '../assets/pc/jongho.jpg'
 
-// Satu-satunya tempat data photocard. Dipakai oleh Katalog dan Counter.
-// Ubah harga/stok cukup di sini.
 export const DATA_PC = [
   { id: 1, member: 'Hongjoong', grup: 'ATEEZ', album: 'The World EP.1: Movement', tipe: 'Lucky Draw', harga: 125000, stok: 5, emoji: '🏴‍☠️', foto: hongjoong },
   { id: 2, member: 'Seonghwa', grup: 'ATEEZ', album: 'Golden Hour: Part.4', tipe: 'Album PC', harga: 45000, stok: 2, emoji: '⚓', foto: seonghwa },

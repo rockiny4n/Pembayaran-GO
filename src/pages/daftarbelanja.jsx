@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { UPNOTES } from '../data/upnotes'
 
-const ADMIN_PASSWORD = 'jajanbarengkiya'
+const ADMIN_PASSWORD = 'kiyacantik'
 
 const rupiah = (n) => n.toLocaleString('id-ID')
 const jumlah = (entri) => entri.reduce((t, e) => t + e.harga, 0)

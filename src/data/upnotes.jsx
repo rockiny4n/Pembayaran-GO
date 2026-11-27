@@ -1,7 +1,15 @@
-// Data pengumuman upnotes yang tampil ke semua pengunjung.
-// Cara update: tambah batch baru di PALING ATAS array, simpan, lalu push ke GitHub.
-// `catatan` boleh dikosongkan ('') kalau nggak ada pesan tambahan dari admin.
 export const UPNOTES = [
+  {
+    id: 1795783326297,
+    batch: 'BATCH 1 JP',
+    judul: 'BAD JP ver.',
+    catatan: '',
+    entri: [
+      { nama: 'Juyi 8789', barang: 'YH', harga: 85000 },
+      { nama: 'Tina 7169', barang: 'MG', harga: 25000 },
+      { nama: 'Hani 6152', barang: 'Jewel SN', harga: 30000 },
+    ],
+  },
   {
     id: 1,
     batch: 'BATCH 1 KR',
